@@ -1,0 +1,28 @@
+[project]
+name = "mofspec"
+version = "1.0.0"
+description = "Periodic bond graph descriptors for methane uptake in metal-organic frameworks"
+readme = "README.md"
+authors = [
+    { name = "Azzam Alfarraj", email = "177032397+AzzamAlfarraj@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ase>=3.29.0",
+    "lightgbm>=4.7.0",
+    "numpy>=2.5.3",
+    "pandas>=3.0.6",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "torch==2.14.0",
+    "xgboost-cpu>=3.4.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

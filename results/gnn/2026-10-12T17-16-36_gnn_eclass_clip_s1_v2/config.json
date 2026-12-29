@@ -1,0 +1,39 @@
+{
+  "args": {
+    "tables": "data/raw/kou2026_figshare29937104/tables",
+    "graph": "data/interim/features_v4/features.csv.gz",
+    "bonds": "data/interim/features_bonds_v2/features.csv.gz",
+    "graphs": "data/processed/graphs_v1/graphs.npz",
+    "variant": "GNN+G+C",
+    "clip": true,
+    "seed": 1,
+    "element_classes": true,
+    "save_preds": true,
+    "track_test": 0,
+    "split_names": "",
+    "split_types": "random,leave_family_out,leave_topology_out",
+    "epochs": 30,
+    "patience": 6,
+    "batch": 256,
+    "lr": 0.001,
+    "deadline": 1791852700.0,
+    "smoke": false,
+    "quick": 0,
+    "out": "results/gnn",
+    "tag": "gnn_eclass_clip_s1_v2"
+  },
+  "n_readout_descriptors": 23,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "n_rows": 252336,
+  "n_without_graph": 0,
+  "targets": [
+    "g001",
+    "g09",
+    "g44",
+    "g58",
+    "g9",
+    "g65"
+  ],
+  "git_commit": "918c0c852bea771d7924076a87467158dd3caf80"
+}

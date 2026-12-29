@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and this archive."
+type: software
+title: "Code and data for: Periodic bond graph descriptors and training across libraries improve methane uptake prediction in metal–organic frameworks"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Alfarraj
+    given-names: Azzam
+    email: azzam@kfupm.edu.sa
+    orcid: "https://orcid.org/0000-0002-1142-0401"
+    affiliation: "King Fahd University of Petroleum & Minerals (KFUPM)"
+repository-code: "https://github.com/azzamalfarraj/mof-ch4-graph-ml"
+doi: 10.5281/zenodo.25762016
+keywords:
+  - metal-organic frameworks
+  - methane storage
+  - bond graph
+  - spectral graph theory
+  - topological indices
+  - machine learning
+  - graph neural networks

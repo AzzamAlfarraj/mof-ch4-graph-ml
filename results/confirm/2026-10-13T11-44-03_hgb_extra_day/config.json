@@ -1,0 +1,42 @@
+{
+  "args": {
+    "model": "hgb",
+    "tables": "data/raw/kou2026_figshare29937104/tables",
+    "graph": "data/interim/features_v4/features.csv.gz",
+    "bonds": "data/interim/features_bonds_v2/features.csv.gz",
+    "rac": "data/raw/kou2026_figshare29937104/tables/Chemical descriptors.csv",
+    "geomset": "all",
+    "targets": "g09,g58",
+    "sets": "G+C+B,G+C+B+D+ALL+T,G+C+B+GIperm,G+C+B+GI-nostep,G+C+B+GInonlocal,G+C+B+GInonlocal-nostep,G+C+B+GInonlocal-noheat,G+C+B+GInonlocal-nocs,G+C+B+GInonlocal-noquant,G+R,G+Rpa,G+Rpa+GI",
+    "seeds": "0,1,2,3,4",
+    "split_types": "random,leave_family_out,leave_topology_out",
+    "threads": 18,
+    "mlp_epochs": 60,
+    "no_clip": false,
+    "deadline": 0,
+    "quick": 0,
+    "out": "results/confirm",
+    "tag": "hgb_extra_day"
+  },
+  "n_rows": 252336,
+  "targets": [
+    "g09",
+    "g58"
+  ],
+  "sets": {
+    "G+C+B": 64,
+    "G+C+B+D+ALL+T": 180,
+    "G+C+B+GIperm": 180,
+    "G+C+B+GI-nostep": 151,
+    "G+C+B+GInonlocal": 129,
+    "G+C+B+GInonlocal-nostep": 100,
+    "G+C+B+GInonlocal-noheat": 110,
+    "G+C+B+GInonlocal-nocs": 119,
+    "G+C+B+GInonlocal-noquant": 104,
+    "G+R": 162,
+    "G+Rpa": 162,
+    "G+Rpa+GI": 278
+  },
+  "missing_sets": [],
+  "git_commit": "2c66d5d7857b4f0e23d48fed705702a9a32bdcab"
+}

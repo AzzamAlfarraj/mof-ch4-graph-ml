@@ -1,0 +1,15 @@
+# data and large files: see README.md for where to get them
+data/
+*.cif
+*.npz
+*.npy
+results/**/keys.csv.gz
+# made by the scripts
+paper/output/
+results/diagnostics/*.log
+results/diagnostics/stages_*/
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/

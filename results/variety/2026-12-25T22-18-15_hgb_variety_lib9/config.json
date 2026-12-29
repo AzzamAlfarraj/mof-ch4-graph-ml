@@ -1,0 +1,34 @@
+{
+  "args": {
+    "tables": "data/raw/kou2026_figshare29937104/tables",
+    "graph": "data/interim/features_v4/features.csv.gz",
+    "bonds": "data/interim/features_bonds_v2/features.csv.gz",
+    "targets": "g09,g58",
+    "sets": "G+C+B,G+C+B+D+ALL+T",
+    "sizes": "1000,2000,4000",
+    "ks": "1,2,3,6",
+    "large": "Ottawa:16000,Ottawa:64000,Ottawa:all,NW:16000,linker:16000,mix6:24000",
+    "repeats": "0,1,2,3,4",
+    "out": "results/variety",
+    "tag": "hgb_variety_lib9"
+  },
+  "n_rows": 252336,
+  "libraries": {
+    "NW": 17774,
+    "Ottawa": 194322,
+    "cuf": 6440,
+    "ddmof": 4578,
+    "experimental": 6098,
+    "linker": 16215,
+    "node_edge": 1418,
+    "pmof": 548,
+    "syn": 4943
+  },
+  "sets": {
+    "G+C+B": 64,
+    "G+C+B+D+ALL+T": 180
+  },
+  "n_training_sets": 222,
+  "n_fits": 4440,
+  "git_commit": "0e0bcd695029d243b679111f530bee3aa68ee43c"
+}

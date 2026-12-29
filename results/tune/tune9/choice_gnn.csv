@@ -1,0 +1,10 @@
+library,target,config,rel_error,n_settings,n_libraries
+NW,both,regular,0.9789425244191162,4,8
+Ottawa,both,regular,0.9979135805112879,4,8
+cuf,both,regular,0.9683657634967405,4,8
+ddmof,both,regular,0.97412354333995,4,8
+experimental,both,wide,0.9554522458438596,4,8
+linker,both,paper,1.0,4,8
+node_edge,both,regular,0.9877943730001173,4,8
+pmof,both,short,0.9540506319901444,4,8
+syn,both,regular,0.9988059474101767,4,8

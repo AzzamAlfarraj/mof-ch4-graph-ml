@@ -1,0 +1,38 @@
+{
+  "args": {
+    "model": "hgb",
+    "tables": "data/raw/kou2026_figshare29937104/tables",
+    "graph": "data/interim/features_v4/features.csv.gz",
+    "bonds": "data/interim/features_bonds_v2/features.csv.gz",
+    "rac": "data/raw/kou2026_figshare29937104/tables/Chemical descriptors.csv",
+    "geomset": "all",
+    "targets": "g001,g44,g9,g65",
+    "sets": "G+C,G+C+B,G+C+GI,G+C+B+D+ALL+T,G+C+B+GIperm,G+C+B+D",
+    "seeds": "0",
+    "split_types": "random,leave_family_out,leave_topology_out",
+    "threads": 18,
+    "mlp_epochs": 60,
+    "no_clip": false,
+    "deadline": 1791852700.0,
+    "quick": 0,
+    "out": "results/confirm",
+    "tag": "hgb_other_conf"
+  },
+  "n_rows": 252336,
+  "targets": [
+    "g001",
+    "g44",
+    "g9",
+    "g65"
+  ],
+  "sets": {
+    "G+C": 23,
+    "G+C+B": 64,
+    "G+C+GI": 139,
+    "G+C+B+D+ALL+T": 180,
+    "G+C+B+GIperm": 180,
+    "G+C+B+D": 71
+  },
+  "missing_sets": [],
+  "git_commit": "918c0c852bea771d7924076a87467158dd3caf80"
+}

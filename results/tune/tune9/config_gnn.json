@@ -1,0 +1,76 @@
+{
+  "args": {
+    "model": "gnn",
+    "run": "results/tune/tune9",
+    "tables": "data/raw/kou2026_figshare29937104/tables",
+    "graph": "data/interim/features_v4/features.csv.gz",
+    "bonds": "data/interim/features_bonds_v2/features.csv.gz",
+    "graphs": "data/processed/graphs_v1/graphs.npz",
+    "seeds": "0,1,2",
+    "threads": 3,
+    "search_hours": 10.0,
+    "test": 0
+  },
+  "n_rows": 252336,
+  "git_commit": "7c78a95e2644cd37aef2ae7e51031876cfd95fe6",
+  "lgbm": {
+    "leaves63": {},
+    "leaves15": {
+      "num_leaves": 15
+    },
+    "leaves255": {
+      "num_leaves": 255
+    },
+    "big_leaf": {
+      "min_child_samples": 300,
+      "reg_lambda": 10.0
+    },
+    "few_columns": {
+      "colsample_bytree": 0.3
+    }
+  },
+  "trees": [
+    300,
+    1000,
+    3000,
+    6000
+  ],
+  "mlp": {
+    "paper": {},
+    "longer": {
+      "epochs": 200,
+      "patience": 15
+    },
+    "dropout": {
+      "drop": 0.3
+    },
+    "decay": {
+      "wd": 0.1
+    },
+    "wide": {
+      "widths": [
+        1024,
+        512,
+        256
+      ]
+    }
+  },
+  "gnn": {
+    "paper": {},
+    "short": {
+      "epochs": 10
+    },
+    "regular": {
+      "dropout": 0.2,
+      "weight_decay": 0.01
+    },
+    "wide": {
+      "hidden": 256
+    }
+  },
+  "base": {
+    "lgbm": "leaves63@3000",
+    "mlp": "paper",
+    "gnn": "paper"
+  }
+}
