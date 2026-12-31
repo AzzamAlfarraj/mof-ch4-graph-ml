@@ -2,7 +2,9 @@
 
 Code and results for the paper
 
-> A. Alfarraj, *Periodic bond graph descriptors and training across libraries improve methane uptake prediction in metal–organic frameworks* (2026).
+> A. Alfarraj, *Graph descriptors and diverse training sources improve machine learning predictions of methane uptake in unseen MOF libraries* (2026).
+
+<p align="center"><img src="paper/graphical_abstract.png" width="600" alt="Graphical abstract: graph descriptors of the MOF bond graph and mixed training libraries feed machine-learning models that predict methane uptake in an unseen library. Mean R2 at 5.8 bar: 0.699, 0.743 with graph descriptors, 0.825 with an ensemble; at 0.9 bar: 0.625, 0.653, 0.764."></p>
 
 The bonds of a metal–organic framework (MOF) form a graph that repeats in space. This code turns that graph into 116 numbers per structure (the graph descriptors, GD) and tests how much they improve the prediction of methane uptake at 5.8 and 0.9 bar for families and libraries of MOFs that the models have not seen. Six models for tabular data, a graph neural network (GNN) and their ensembles are compared. It also tests how the error changes when the training structures come from several libraries instead of one.
 
@@ -12,7 +14,7 @@ The bonds of a metal–organic framework (MOF) form a graph that repeats in spac
 |---|---|
 | `src/mofspec/` | The method: reading structures, bond graphs, descriptors, feature sets, data splits, models |
 | `scripts/` | Calculation of the descriptors, all model runs and the analyses |
-| `paper/` | Scripts that make the figures and tables of the paper |
+| `paper/` | Scripts that make the figures and tables of the paper; graphical abstract |
 | `results/` | Scores and settings of every run |
 | `docs/decisions.md` | Dated log of the design, rules and outcome of each test |
 
@@ -62,7 +64,7 @@ uv run python scripts/extract_features.py MY_CIFS OUT_B --only-bonds   # bond ty
 | `run_lib9.sh` | Nine unseen libraries, other models; number of training sources | Figure 3, Table 3, Tables S2, S3 and S8 |
 | `run_gnn3.sh` | GNN on nine unseen libraries | Figure 2, Table S3 |
 | `run_tune.sh` | Choice of settings without the test library | Table S4 |
-| `explain_gains.py` | Distances to the training set; structural properties | Figures 3 and S2, Table S9 |
+| `explain_gains.py` | Distances to the training set; structural properties | Figures 3 and S2, Table S13 |
 | `ensemble_test.py`, `ensemble_nested.py` | Ensembles from stored predictions | Figures 1 and 2, Table S7 |
 | `label_check.py` | Check of the published uptakes; gain for two parts of each test group | Table S5 |
 

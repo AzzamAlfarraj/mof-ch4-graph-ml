@@ -225,9 +225,27 @@ def table_s8():
     save("tableS8d_mix_against_its_own_sources", rows)
 
 
-def table_s9():
+def table_s8_sizes():
+    """Six sources against the average single source at 1,000, 2,000 and 4,000 training structures."""
+    v, _ = sources()
+    v = v[(v.kind == "core") & v.k.isin([1, 6])]
+    s = v.groupby(["n_train", "featureset", "target", "test_library", "k", "sources"])[["r2", "rmse"]].mean()
+    m = s.groupby(["n_train", "featureset", "target", "test_library", "k"]).mean()          # each choice of sources counts once
+    rows = []
+    for n in (1000, 2000, 4000):
+        for fs, name in ((GD, "G+C+B+GD"), (REF, "G+C+B")):
+            row = {"training structures": n, "descriptors": name}
+            for t, bar in PRESSURE.items():
+                r2, e = m.r2.loc[(n, fs, t)].unstack("k"), m.rmse.loc[(n, fs, t)].unstack("k")
+                row |= {f"R2, one source, {bar}": r2[1].mean(), f"R2, six sources, {bar}": r2[6].mean(),
+                        f"RMSE reduction, %, {bar}": 100 * (1 - e[6] / e[1]).mean(), f"improved, {bar}": f"{int((e[6] < e[1]).sum())}/{len(e)}"}
+            rows.append(row)
+    save("tableS8e_training_sizes", rows)
+
+
+def table_s13():
     d = read("diagnostics/why_*/A_thirds_hgb_library.csv")
-    save("tableS9_structural_properties", [
+    save("tableS13_structural_properties", [
         {"property": p, **{f"{n} {PRESSURE[t]}": v for t in PRESSURE for n, v in (
             lambda q: (("lowest third, %", 100 * q.low.mean()), ("highest third, %", 100 * q.high.mean()),
                        ("highest > lowest", f"{(q.high_minus_low > 0).sum()}/{len(q)}")))(d[(d.property == p) & (d.target == t)])}}
@@ -247,5 +265,6 @@ if __name__ == "__main__":
     table_s6()
     table_s7()
     table_s8()
-    table_s9()
+    table_s8_sizes()
+    table_s13()
     print("written to", T.relative_to(RESULTS.parent))
